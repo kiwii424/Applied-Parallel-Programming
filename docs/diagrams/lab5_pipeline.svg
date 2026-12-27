@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="824" height="316" viewBox="0 0 824 316" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#191919">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#666666"/></marker>
+  </defs>
+  <rect width="824" height="316" fill="white"/>
+
+  <!-- the six steps -->
+  <g text-anchor="middle">
+    <rect x="10" y="20" width="124" height="56" rx="5" fill="white" stroke="#257de0" stroke-width="1.5"/>
+    <text x="72" y="44" font-weight="600">floatToUchar</text>
+    <text x="72" y="62" fill="#666666">[0, 1] to 0..255</text>
+    <rect x="146" y="20" width="124" height="56" rx="5" fill="white" stroke="#257de0" stroke-width="1.5"/>
+    <text x="208" y="44" font-weight="600">rgbToGrayscale</text>
+    <text x="208" y="62" fill="#666666">.21R + .71G + .07B</text>
+    <rect x="282" y="20" width="124" height="56" rx="5" fill="#dbe9fa" stroke="#257de0" stroke-width="1.5"/>
+    <text x="344" y="44" font-weight="600">computeHistogram</text>
+    <text x="344" y="62" fill="#666666">256 bins</text>
+    <rect x="418" y="20" width="124" height="56" rx="5" fill="#f2f2f2" stroke="#a6a6a6" stroke-width="1.5"/>
+    <text x="480" y="44" font-weight="600">CDF on the host</text>
+    <text x="480" y="62" fill="#666666">and cdf_min</text>
+    <rect x="554" y="20" width="124" height="56" rx="5" fill="white" stroke="#257de0" stroke-width="1.5"/>
+    <text x="616" y="44" font-weight="600">applyEqualization</text>
+    <text x="616" y="62" fill="#666666">CDF lookup, clamp</text>
+    <rect x="690" y="20" width="124" height="56" rx="5" fill="white" stroke="#257de0" stroke-width="1.5"/>
+    <text x="752" y="44" font-weight="600">ucharToFloat</text>
+    <text x="752" y="62" fill="#666666">back to [0, 1]</text>
+  </g>
+  <g stroke="#666666" stroke-width="1.3" fill="none" marker-end="url(#arr)">
+    <path d="M134 48 H142"/><path d="M270 48 H278"/><path d="M406 48 H414"/><path d="M542 48 H550"/><path d="M678 48 H686"/>
+  </g>
+
+  <!-- privatization detail -->
+  <path d="M344 76 V104" stroke="#a6a6a6" stroke-dasharray="4 3" fill="none"/>
+  <rect x="10" y="104" width="804" height="172" rx="6" fill="#f7f7f7" stroke="#d6d6d6"/>
+  <text x="26" y="128" font-weight="600" font-size="13">Inside computeHistogram: one private histogram per block</text>
+
+  <g text-anchor="middle">
+    <rect x="30" y="148" width="190" height="38" rx="4" fill="white" stroke="#a6a6a6"/>
+    <text x="125" y="171">block 0: one pixel per thread</text>
+    <rect x="30" y="214" width="190" height="38" rx="4" fill="white" stroke="#a6a6a6"/>
+    <text x="125" y="237">block n: one pixel per thread</text>
+
+    <rect x="310" y="148" width="200" height="38" rx="4" fill="#dbe9fa" stroke="#257de0"/>
+    <text x="410" y="171">temp[256] in shared memory</text>
+    <rect x="310" y="214" width="200" height="38" rx="4" fill="#dbe9fa" stroke="#257de0"/>
+    <text x="410" y="237">temp[256] in shared memory</text>
+
+    <rect x="600" y="181" width="196" height="38" rx="4" fill="#257de0" stroke="#257de0"/>
+    <text x="698" y="204" fill="white">hist[256] in global memory</text>
+  </g>
+  <text x="125" y="204" text-anchor="middle" fill="#666666">...</text>
+  <text x="410" y="204" text-anchor="middle" fill="#666666">...</text>
+
+  <g stroke="#666666" stroke-width="1.3" fill="none" marker-end="url(#arr)">
+    <path d="M220 167 H306"/><path d="M220 233 H306"/>
+    <path d="M510 167 H555 V194 H596"/><path d="M510 233 H555 V206 H596"/>
+  </g>
+  <g fill="#666666" font-size="11" text-anchor="middle">
+    <text x="263" y="160">atomicAdd</text><text x="263" y="226">atomicAdd</text>
+    <text x="555" y="142">one atomicAdd</text>
+    <text x="555" y="156">per bin per block</text>
+  </g>
+  <text x="10" y="300" fill="#666666">Blue outline: GPU kernel, 512 threads per block. Gray: host code.</text>
+</svg>

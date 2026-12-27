@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="354" viewBox="0 0 760 354" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#191919">
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#8c8c8c"/></marker>
+  </defs>
+  <rect width="760" height="354" fill="white"/>
+  <text x="20" y="37" font-weight="600">input</text>
+  <text x="20" y="51" fill="#666666" font-size="11">2 x blockDim values</text>
+  <rect x="200" y="20" width="20" height="26" fill="white" stroke="#a6a6a6"/>
+  <rect x="220" y="20" width="20" height="26" fill="white" stroke="#a6a6a6"/>
+  <rect x="240" y="20" width="20" height="26" fill="white" stroke="#a6a6a6"/>
+  <rect x="260" y="20" width="20" height="26" fill="white" stroke="#a6a6a6"/>
+  <rect x="280" y="20" width="20" height="26" fill="white" stroke="#a6a6a6"/>
+  <rect x="300" y="20" width="20" height="26" fill="white" stroke="#a6a6a6"/>
+  <rect x="320" y="20" width="20" height="26" fill="white" stroke="#a6a6a6"/>
+  <rect x="340" y="20" width="20" height="26" fill="white" stroke="#a6a6a6"/>
+  <rect x="360" y="20" width="20" height="26" fill="white" stroke="#a6a6a6"/>
+  <rect x="380" y="20" width="20" height="26" fill="white" stroke="#a6a6a6"/>
+  <rect x="400" y="20" width="20" height="26" fill="white" stroke="#a6a6a6"/>
+  <rect x="420" y="20" width="20" height="26" fill="white" stroke="#a6a6a6"/>
+  <rect x="440" y="20" width="20" height="26" fill="white" stroke="#a6a6a6"/>
+  <rect x="460" y="20" width="20" height="26" fill="white" stroke="#a6a6a6"/>
+  <rect x="480" y="20" width="20" height="26" fill="white" stroke="#a6a6a6"/>
+  <rect x="500" y="20" width="20" height="26" fill="white" stroke="#a6a6a6"/>
+  <text x="20" y="103" font-weight="600">load</text>
+  <text x="20" y="117" fill="#666666" font-size="11">sdata[t] = in[i] + in[i + blockDim]</text>
+  <path d="M210.0 46 L220.0 84" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M230.0 46 L260.0 84" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M250.0 46 L300.0 84" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M270.0 46 L340.0 84" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M290.0 46 L380.0 84" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M310.0 46 L420.0 84" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M330.0 46 L460.0 84" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M350.0 46 L500.0 84" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M370.0 46 L220.0 84" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M390.0 46 L260.0 84" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M410.0 46 L300.0 84" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M430.0 46 L340.0 84" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M450.0 46 L380.0 84" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M470.0 46 L420.0 84" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M490.0 46 L460.0 84" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M510.0 46 L500.0 84" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <rect x="200" y="86" width="40" height="26" fill="#dbe9fa" stroke="#257de0"/>
+  <rect x="240" y="86" width="40" height="26" fill="#dbe9fa" stroke="#257de0"/>
+  <rect x="280" y="86" width="40" height="26" fill="#dbe9fa" stroke="#257de0"/>
+  <rect x="320" y="86" width="40" height="26" fill="#dbe9fa" stroke="#257de0"/>
+  <rect x="360" y="86" width="40" height="26" fill="#dbe9fa" stroke="#257de0"/>
+  <rect x="400" y="86" width="40" height="26" fill="#dbe9fa" stroke="#257de0"/>
+  <rect x="440" y="86" width="40" height="26" fill="#dbe9fa" stroke="#257de0"/>
+  <rect x="480" y="86" width="40" height="26" fill="#dbe9fa" stroke="#257de0"/>
+  <text x="20" y="169" font-weight="600">stride 4</text>
+  <text x="20" y="183" fill="#666666" font-size="11">threads t &lt; 4 add sdata[t + 4]</text>
+  <rect x="200" y="152" width="40" height="26" fill="#257de0" stroke="white"/>
+  <rect x="240" y="152" width="40" height="26" fill="#257de0" stroke="white"/>
+  <rect x="280" y="152" width="40" height="26" fill="#257de0" stroke="white"/>
+  <rect x="320" y="152" width="40" height="26" fill="#257de0" stroke="white"/>
+  <rect x="360" y="152" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <rect x="400" y="152" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <rect x="440" y="152" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <rect x="480" y="152" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <path d="M220.0 112 L220.0 150" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M380.0 112 L224.0 150" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M260.0 112 L260.0 150" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M420.0 112 L264.0 150" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M300.0 112 L300.0 150" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M460.0 112 L304.0 150" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M340.0 112 L340.0 150" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M500.0 112 L344.0 150" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <text x="20" y="235" font-weight="600">stride 2</text>
+  <text x="20" y="249" fill="#666666" font-size="11">threads t &lt; 2 add sdata[t + 2]</text>
+  <rect x="200" y="218" width="40" height="26" fill="#257de0" stroke="white"/>
+  <rect x="240" y="218" width="40" height="26" fill="#257de0" stroke="white"/>
+  <rect x="280" y="218" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <rect x="320" y="218" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <rect x="360" y="218" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <rect x="400" y="218" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <rect x="440" y="218" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <rect x="480" y="218" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <path d="M220.0 178 L220.0 216" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M300.0 178 L224.0 216" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M260.0 178 L260.0 216" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M340.0 178 L264.0 216" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <text x="20" y="301" font-weight="600">stride 1</text>
+  <text x="20" y="315" fill="#666666" font-size="11">threads t &lt; 1 add sdata[t + 1]</text>
+  <rect x="200" y="284" width="40" height="26" fill="#257de0" stroke="white"/>
+  <rect x="240" y="284" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <rect x="280" y="284" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <rect x="320" y="284" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <rect x="360" y="284" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <rect x="400" y="284" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <rect x="440" y="284" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <rect x="480" y="284" width="40" height="26" fill="white" stroke="#e0e0e0"/>
+  <path d="M220.0 244 L220.0 282" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M260.0 244 L224.0 282" fill="none" stroke="#8c8c8c" stroke-width="1" marker-end="url(#arr)"/>
+  <text x="536" y="301" fill="#666666" font-size="11">sdata[0] goes to output[blockIdx.x];</text>
+  <text x="536" y="315" fill="#666666" font-size="11">the host adds the per-block sums</text>
+  <text x="20" y="340" fill="#666666" font-size="11">Drawn with 8 threads. lab6.cu uses 32 threads per block, so 64 inputs per block and strides 16, 8, 4, 2, 1.</text>
+</svg>

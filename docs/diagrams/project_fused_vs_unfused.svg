@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="412" viewBox="0 0 820 412" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#191919">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#666666"/></marker>
+  </defs>
+  <rect width="820" height="412" fill="white"/>
+  <text x="15" y="26" font-weight="600" font-size="13">Milestone 2, unfused: three kernels, two intermediate arrays in global memory</text>
+  <rect x="15" y="48" width="160" height="48" rx="4" fill="white" stroke="#a6a6a6" stroke-width="1"/>
+  <text x="95.0" y="70.0" text-anchor="middle" font-weight="600">input X</text>
+  <text x="95.0" y="86.0" text-anchor="middle" fill="#666666" font-size="11">Batch x C x H x W</text>
+  <rect x="225" y="48" width="160" height="48" rx="4" fill="#ececec" stroke="#a6a6a6" stroke-width="1"/>
+  <text x="305.0" y="70.0" text-anchor="middle" font-weight="600">unrolled matrix</text>
+  <text x="305.0" y="86.0" text-anchor="middle" fill="#666666" font-size="11">(C·K·K) x (Batch·Ho·Wo)</text>
+  <rect x="435" y="48" width="160" height="48" rx="4" fill="#ececec" stroke="#a6a6a6" stroke-width="1"/>
+  <text x="515.0" y="70.0" text-anchor="middle" font-weight="600">matmul result</text>
+  <text x="515.0" y="86.0" text-anchor="middle" fill="#666666" font-size="11">M x (Batch·Ho·Wo)</text>
+  <rect x="645" y="48" width="160" height="48" rx="4" fill="white" stroke="#a6a6a6" stroke-width="1"/>
+  <text x="725.0" y="70.0" text-anchor="middle" font-weight="600">output Y</text>
+  <text x="725.0" y="86.0" text-anchor="middle" fill="#666666" font-size="11">Batch x M x Ho x Wo</text>
+  <path d="M175 72.0 H221" fill="none" stroke="#666666" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="200" y="64.0" text-anchor="middle" font-size="11" fill="#257de0" font-weight="600">unroll</text>
+  <path d="M385 72.0 H431" fill="none" stroke="#666666" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="410" y="64.0" text-anchor="middle" font-size="11" fill="#257de0" font-weight="600">matmul</text>
+  <path d="M595 72.0 H641" fill="none" stroke="#666666" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="620" y="64.0" text-anchor="middle" font-size="11" fill="#257de0" font-weight="600">permute</text>
+  <rect x="360" y="118" width="96" height="36" rx="4" fill="white" stroke="#a6a6a6" stroke-width="1"/>
+  <text x="408.0" y="141" text-anchor="middle" font-weight="600">mask W</text>
+  <path d="M408 118 V76.0" fill="none" stroke="#666666" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="15" y="180" fill="#666666" font-size="11">gray: arrays written to and read back from global memory</text>
+  <text x="15" y="214" font-weight="600" font-size="13">Milestone 2, fused: one kernel, unrolled values exist only in shared memory</text>
+  <rect x="15" y="236" width="160" height="44" rx="4" fill="white" stroke="#a6a6a6" stroke-width="1"/>
+  <text x="95.0" y="256.0" text-anchor="middle" font-weight="600">mask W</text>
+  <text x="95.0" y="272.0" text-anchor="middle" fill="#666666" font-size="11">M x C x K x K</text>
+  <rect x="15" y="298" width="160" height="44" rx="4" fill="white" stroke="#a6a6a6" stroke-width="1"/>
+  <text x="95.0" y="318.0" text-anchor="middle" font-weight="600">input X</text>
+  <text x="95.0" y="334.0" text-anchor="middle" fill="#666666" font-size="11">Batch x C x H x W</text>
+  <rect x="225" y="228" width="375" height="128" rx="6" fill="white" stroke="#257de0" stroke-width="1.5"/>
+  <text x="239" y="250" font-weight="600">matmul_conv_fused, one 16 x 16 thread block</text>
+  <rect x="245" y="264" width="36" height="36" rx="2" fill="#dbe9fa" stroke="#257de0" stroke-width="1"/>
+  <text x="263" y="287" text-anchor="middle">As</text>
+  <text x="293" y="287" >16 x 16 tile of W</text>
+  <rect x="245" y="310" width="36" height="36" rx="2" fill="#dbe9fa" stroke="#257de0" stroke-width="1"/>
+  <text x="263" y="333" text-anchor="middle">Bs</text>
+  <text x="293" y="326" >16 x 16 tile of X, unrolled by index math</text>
+  <text x="293" y="341" fill="#666666" font-size="11">column to (b, ho, wo), row to (c, ky, kx)</text>
+  <text x="475" y="287" fill="#666666" font-size="11">acc += As x Bs</text>
+  <path d="M175 258 H210 V282 H241" fill="none" stroke="#666666" stroke-width="1.3" marker-end="url(#arr)"/>
+  <path d="M175 320 H210 V328 H241" fill="none" stroke="#666666" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="645" y="270" width="160" height="44" rx="4" fill="white" stroke="#a6a6a6" stroke-width="1"/>
+  <text x="725.0" y="290.0" text-anchor="middle" font-weight="600">output Y</text>
+  <text x="725.0" y="306.0" text-anchor="middle" fill="#666666" font-size="11">Batch x M x Ho x Wo</text>
+  <path d="M600 292 H641" fill="none" stroke="#666666" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="15" y="384" fill="#666666" font-size="11">Layer 1: C = 1, M = 4, K = 7, 86 x 86 input. Layer 2: C = 4, M = 16, K = 7, 40 x 40 input (Project/project/ece408net.cc).</text>
+  <text x="15" y="400" fill="#666666" font-size="11">Both versions compute the same GEMM: (M x C·K·K) times (C·K·K x Batch·Ho·Wo). M is Map_out.</text>
+</svg>
